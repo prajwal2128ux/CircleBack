@@ -26,10 +26,28 @@ const verificationRoutes = require('./routes/verificationRoutes');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
+const allowedOrigins = [
+  'http://localhost:5173',
+  ...(process.env.CLIENT_URL || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+];
+
+const corsOrigin = (origin, callback) => {
+  if (!origin) return callback(null, true);
+  const clean = origin.replace(/\/+$/, '');
+  if (allowedOrigins.includes(clean) || /^https:\/\/[a-z0-9-]+\.netlify\.app$/i.test(clean)) {
+    return callback(null, true);
+  }
+  return callback(new Error(`CORS blocked for origin: ${origin}`));
+};
+
+app.use(cors({ origin: corsOrigin, credentials: true }));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+app.get('/', (req, res) => res.json({ status: 'ok', app: 'CircleBack API', health: '/api/health' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', app: 'CircleBack API' }));
 
 app.use('/api/auth', authRoutes);
@@ -57,7 +75,7 @@ const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: corsOrigin,
     credentials: true,
   },
 });

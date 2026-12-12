@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, SealCheck, X } from '@phosphor-icons/react';
-import { apiRequest } from '../api/client';
+import { apiRequest, resolveMediaUrl } from '../api/client';
 import Avatar from './Avatar';
 import VerifiedBadge from './VerifiedBadge';
 
@@ -97,7 +97,7 @@ export default function VerificationQueuePanel({ onUpdated }) {
                   {r.rollNumber && <div>Roll / ID: {r.rollNumber}</div>}
                   {r.documentNote && <div>Note: {r.documentNote}</div>}
                   {r.documentUrl && (
-                    <a href={r.documentUrl} target="_blank" rel="noreferrer" className="underline text-[var(--text-primary)]">
+                    <a href={resolveMediaUrl(r.documentUrl)} target="_blank" rel="noreferrer" className="underline text-[var(--text-primary)]">
                       View Uploaded Proof
                     </a>
                   )}

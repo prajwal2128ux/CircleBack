@@ -1,5 +1,14 @@
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+const BACKEND_ORIGIN = API_BASE.startsWith('http') ? API_BASE.replace(/\/api$/, '') : '';
+
+export function resolveMediaUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('/uploads/') && BACKEND_ORIGIN) {
+    return `${BACKEND_ORIGIN}${url}`;
+  }
+  return url;
+}
 
 export async function apiRequest(
   endpoint,

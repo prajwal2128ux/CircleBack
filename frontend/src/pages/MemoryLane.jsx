@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Heart, ImagePlus, MessageCircle, Trash2 } from 'lucide-react';
-import { apiRequest } from '../api/client';
+import { apiRequest, resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 
@@ -125,7 +125,7 @@ export default function MemoryLane() {
 
                 {m.imageUrl && (
                   <img
-                    src={m.imageUrl}
+                    src={resolveMediaUrl(m.imageUrl)}
                     alt={m.title}
                     style={{ width: '100%', maxHeight: 420, objectFit: 'cover', borderRadius: 10, marginBottom: 12 }}
                   />

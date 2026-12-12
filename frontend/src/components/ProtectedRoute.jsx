@@ -1,3 +1,4 @@
+
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -6,7 +7,15 @@ export default function ProtectedRoute({ children, roles }) {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', padding: 80, color: 'var(--navy-800)', fontWeight: 600 }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          padding: 80,
+          color: 'var(--navy-800)',
+          fontWeight: 600,
+        }}
+      >
         Loading CircleBack...
       </div>
     );
@@ -16,7 +25,7 @@ export default function ProtectedRoute({ children, roles }) {
     return <Navigate to="/login" replace />;
   }
 
-  if (roles && !roles.includes(user.role)) {
+  if (roles && (!user?.role || !roles.includes(user.role))) {
     return <Navigate to="/dashboard" replace />;
   }
 

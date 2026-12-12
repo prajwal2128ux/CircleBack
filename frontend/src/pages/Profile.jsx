@@ -4,7 +4,7 @@ import L from 'leaflet';
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Briefcase, Camera, Crosshair, GraduationCap, MapPin, MessageSquare, Save, Search, Trash2, UserPlus } from 'lucide-react';
-import { apiRequest } from '../api/client';
+import { apiRequest, resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 import VerifiedBadge from '../components/VerifiedBadge';
@@ -269,7 +269,7 @@ export default function Profile() {
         >
           {profile.banner && (
             <img
-              src={profile.banner}
+              src={resolveMediaUrl(profile.banner)}
               alt={`${profile.name} banner`}
               className="h-full w-full object-cover"
             />
@@ -293,7 +293,7 @@ export default function Profile() {
                 <>
                   <button
                     type="button"
-                    onClick={() => setCropState({ mode: 'banner', src: profile.banner })}
+                    onClick={() => setCropState({ mode: 'banner', src: resolveMediaUrl(profile.banner) })}
                     className="btn btn-outline btn-sm bg-black/70 text-white border-white/25 hover:bg-black/90"
                   >
                     Reposition

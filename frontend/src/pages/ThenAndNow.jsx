@@ -10,7 +10,7 @@ import {
   Trash,
   X,
 } from '@phosphor-icons/react';
-import { apiRequest } from '../api/client';
+import { apiRequest, resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 import VerifiedBadge from '../components/VerifiedBadge';
@@ -340,7 +340,7 @@ export default function ThenAndNow() {
                       Then {post.thenYear ? `· ${post.thenYear}` : ''}
                     </span>
                     <img
-                      src={post.thenImage}
+                      src={resolveMediaUrl(post.thenImage)}
                       alt={`Then ${post.thenYear || ''}`}
                       className="h-72 w-full object-cover"
                     />
@@ -350,7 +350,7 @@ export default function ThenAndNow() {
                       Now {post.nowYear ? `· ${post.nowYear}` : ''}
                     </span>
                     <img
-                      src={post.nowImage}
+                      src={resolveMediaUrl(post.nowImage)}
                       alt={`Now ${post.nowYear || ''}`}
                       className="h-72 w-full object-cover"
                     />

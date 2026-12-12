@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
@@ -34,10 +35,21 @@ import Verification from './pages/Verification';
 
 function RootRoute() {
   const { user, loading } = useAuth();
+
   if (loading) return null;
-  if (!user) return <Landing />;
-  if (user.role === 'super_admin') return <Navigate to="/super-admin" replace />;
-  if (user.role === 'community_admin') return <Navigate to="/community-admin" replace />;
+
+  if (!user) {
+    return <Landing />;
+  }
+
+  if (user?.role === 'super_admin') {
+    return <Navigate to="/super-admin" replace />;
+  }
+
+  if (user?.role === 'community_admin') {
+    return <Navigate to="/community-admin" replace />;
+  }
+
   return <Navigate to="/dashboard" replace />;
 }
 
@@ -51,6 +63,7 @@ function AuthenticatedPage({ children, roles }) {
 
 function AntigravityBackground() {
   const { theme } = useTheme();
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
       <Antigravity
@@ -77,45 +90,61 @@ export default function App() {
           showOnlyOnTarget
           parallaxOn
         />
+
         <AntigravityBackground />
+
         <div className="relative z-10">
           <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<RootRoute />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+            <Routes>
+              <Route path="/" element={<RootRoute />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
 
-          <Route path="/dashboard" element={<AuthenticatedPage><UserDashboard /></AuthenticatedPage>} />
-          <Route
-            path="/community-admin"
-            element={<AuthenticatedPage roles={['community_admin', 'super_admin']}><CommunityAdminDashboard /></AuthenticatedPage>}
-          />
-          <Route
-            path="/super-admin"
-            element={<AuthenticatedPage roles={['super_admin']}><SuperAdminDashboard /></AuthenticatedPage>}
-          />
+              <Route
+                path="/dashboard"
+                element={<AuthenticatedPage><UserDashboard /></AuthenticatedPage>}
+              />
 
-          <Route path="/profile" element={<AuthenticatedPage><Profile /></AuthenticatedPage>} />
-          <Route path="/profile/:id" element={<AuthenticatedPage><Profile /></AuthenticatedPage>} />
-          <Route path="/settings" element={<AuthenticatedPage><Settings /></AuthenticatedPage>} />
-          <Route path="/batch-finder" element={<AuthenticatedPage><BatchFinder /></AuthenticatedPage>} />
-          <Route path="/connections" element={<AuthenticatedPage><Connections /></AuthenticatedPage>} />
-          <Route path="/memories" element={<AuthenticatedPage><MemoryLane /></AuthenticatedPage>} />
-          <Route path="/communities" element={<AuthenticatedPage><Communities /></AuthenticatedPage>} />
-          <Route path="/communities/:id" element={<AuthenticatedPage><CommunityDetail /></AuthenticatedPage>} />
-          <Route path="/messages" element={<AuthenticatedPage><Messages /></AuthenticatedPage>} />
-          <Route path="/opportunities" element={<AuthenticatedPage><Opportunities /></AuthenticatedPage>} />
-          <Route path="/reunions" element={<AuthenticatedPage><Reunions /></AuthenticatedPage>} />
-          <Route path="/reunions/:id/wall" element={<AuthenticatedPage><ReunionWall /></AuthenticatedPage>} />
-          <Route path="/alumni-map" element={<AuthenticatedPage><AlumniMap /></AuthenticatedPage>} />
-          <Route path="/mentorship" element={<AuthenticatedPage><Mentorship /></AuthenticatedPage>} />
-          <Route path="/then-and-now" element={<AuthenticatedPage><ThenAndNow /></AuthenticatedPage>} />
-          <Route path="/verification" element={<AuthenticatedPage><Verification /></AuthenticatedPage>} />
-          <Route path="/trips" element={<AuthenticatedPage><Trips /></AuthenticatedPage>} />
-          <Route path="/volunteer" element={<AuthenticatedPage><Volunteer /></AuthenticatedPage>} />
-          <Route path="/notifications" element={<AuthenticatedPage><Notifications /></AuthenticatedPage>} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+              <Route
+                path="/community-admin"
+                element={
+                  <AuthenticatedPage roles={['community_admin', 'super_admin']}>
+                    <CommunityAdminDashboard />
+                  </AuthenticatedPage>
+                }
+              />
+
+              <Route
+                path="/super-admin"
+                element={
+                  <AuthenticatedPage roles={['super_admin']}>
+                    <SuperAdminDashboard />
+                  </AuthenticatedPage>
+                }
+              />
+
+              <Route path="/profile" element={<AuthenticatedPage><Profile /></AuthenticatedPage>} />
+              <Route path="/profile/:id" element={<AuthenticatedPage><Profile /></AuthenticatedPage>} />
+              <Route path="/settings" element={<AuthenticatedPage><Settings /></AuthenticatedPage>} />
+              <Route path="/batch-finder" element={<AuthenticatedPage><BatchFinder /></AuthenticatedPage>} />
+              <Route path="/connections" element={<AuthenticatedPage><Connections /></AuthenticatedPage>} />
+              <Route path="/memories" element={<AuthenticatedPage><MemoryLane /></AuthenticatedPage>} />
+              <Route path="/communities" element={<AuthenticatedPage><Communities /></AuthenticatedPage>} />
+              <Route path="/communities/:id" element={<AuthenticatedPage><CommunityDetail /></AuthenticatedPage>} />
+              <Route path="/messages" element={<AuthenticatedPage><Messages /></AuthenticatedPage>} />
+              <Route path="/opportunities" element={<AuthenticatedPage><Opportunities /></AuthenticatedPage>} />
+              <Route path="/reunions" element={<AuthenticatedPage><Reunions /></AuthenticatedPage>} />
+              <Route path="/reunions/:id/wall" element={<AuthenticatedPage><ReunionWall /></AuthenticatedPage>} />
+              <Route path="/alumni-map" element={<AuthenticatedPage><AlumniMap /></AuthenticatedPage>} />
+              <Route path="/mentorship" element={<AuthenticatedPage><Mentorship /></AuthenticatedPage>} />
+              <Route path="/then-and-now" element={<AuthenticatedPage><ThenAndNow /></AuthenticatedPage>} />
+              <Route path="/verification" element={<AuthenticatedPage><Verification /></AuthenticatedPage>} />
+              <Route path="/trips" element={<AuthenticatedPage><Trips /></AuthenticatedPage>} />
+              <Route path="/volunteer" element={<AuthenticatedPage><Volunteer /></AuthenticatedPage>} />
+              <Route path="/notifications" element={<AuthenticatedPage><Notifications /></AuthenticatedPage>} />
+
+              <Route path="*" element={<NotFound />} />
+            </Routes>
           </BrowserRouter>
         </div>
       </AuthProvider>

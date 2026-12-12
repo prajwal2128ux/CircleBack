@@ -1,4 +1,7 @@
+import { resolveMediaUrl } from '../api/client';
+
 export default function Avatar({ src, name = 'User', size = 44 }) {
+  const resolvedSrc = resolveMediaUrl(src);
   const initials = name
     .split(' ')
     .filter(Boolean)
@@ -6,10 +9,10 @@ export default function Avatar({ src, name = 'User', size = 44 }) {
     .map((n) => n[0].toUpperCase())
     .join('');
 
-  if (src) {
+  if (resolvedSrc) {
     return (
       <img
-        src={src}
+        src={resolvedSrc}
         alt={name}
         style={{
           width: size,

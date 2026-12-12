@@ -1,3 +1,4 @@
+
 import { createContext, useContext, useEffect, useState } from 'react';
 import { apiRequest } from '../api/client';
 
@@ -9,15 +10,22 @@ export function AuthProvider({ children }) {
 
   const loadUser = async () => {
     const token = localStorage.getItem('circleback_token');
+
     if (!token) {
       setUser(null);
       setLoading(false);
       return;
     }
+
     try {
       const me = await apiRequest('/auth/me');
+
+      if (!me || !me._id || !me.role) {
+        throw new Error('Invalid user response from server');
+      }
+
       setUser(me);
-    } catch {
+    } catch (error) {
       localStorage.removeItem('circleback_token');
       setUser(null);
     } finally {
@@ -34,8 +42,14 @@ export function AuthProvider({ children }) {
       method: 'POST',
       body: { email, password },
     });
+
+    if (!data?.token || !data?.user?._id || !data?.user?.role) {
+      throw new Error('Invalid login response from server');
+    }
+
     localStorage.setItem('circleback_token', data.token);
     setUser(data.user);
+
     return data.user;
   };
 
@@ -44,8 +58,14 @@ export function AuthProvider({ children }) {
       method: 'POST',
       body: payload,
     });
+
+    if (!data?.token || !data?.user?._id || !data?.user?.role) {
+      throw new Error('Invalid registration response from server');
+    }
+
     localStorage.setItem('circleback_token', data.token);
     setUser(data.user);
+
     return data.user;
   };
 
@@ -55,7 +75,17 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, register, logout, refreshUser: loadUser }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        setUser,
+        loading,
+        login,
+        register,
+        logout,
+        refreshUser: loadUser,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

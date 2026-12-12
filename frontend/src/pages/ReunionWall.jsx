@@ -13,7 +13,7 @@ import {
   Trash,
   Users,
 } from '@phosphor-icons/react';
-import { apiRequest } from '../api/client';
+import { apiRequest, resolveMediaUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import Avatar from '../components/Avatar';
 import VerifiedBadge from '../components/VerifiedBadge';
@@ -223,14 +223,14 @@ export default function ReunionWall() {
 
                   {post.mediaUrl && post.mediaType === 'video' && (
                     <video
-                      src={post.mediaUrl}
+                      src={resolveMediaUrl(post.mediaUrl)}
                       controls
                       className="w-full max-h-96 rounded-xl border border-[var(--border-subtle)] bg-black"
                     />
                   )}
                   {post.mediaUrl && post.mediaType === 'image' && (
                     <img
-                      src={post.mediaUrl}
+                      src={resolveMediaUrl(post.mediaUrl)}
                       alt="Reunion memory"
                       className="w-full max-h-96 object-cover rounded-xl border border-[var(--border-subtle)]"
                     />
